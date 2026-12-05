@@ -1,0 +1,42 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e630501..d1518af 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2535,8 +2535,10 @@ class Option(Parameter):
+         if help:
+             help = inspect.cleandoc(help)
+ 
++        required_if = attrs.pop("required_if", None)
+         default_is_missing = "default" not in attrs
+         super().__init__(param_decls, type=type, multiple=multiple, **attrs)
++        self.required_if: t.Optional[t.Tuple[str, t.Any]] = required_if
+ 
+         if prompt is True:
+             if self.name is None:
+@@ -2970,6 +2972,26 @@ class Option(Parameter):
+ 
+         return value, source
+ 
++    def handle_parse_result(
++        self, ctx: Context, opts: t.Mapping[str, t.Any], args: t.List[str]
++    ) -> t.Tuple[t.Any, t.List[str]]:
++        value, args = super().handle_parse_result(ctx, opts, args)
++        if self.required_if is not None and value is None and self.name not in opts:
++            other_name, expected_value = self.required_if
++            other_value = opts.get(other_name)
++            if other_value is None:
++                for p in ctx.command.params:
++                    if p.name == other_name:
++                        other_value = ctx.params.get(other_name, p.default)
++                        break
++            if other_value is not None and str(other_value) == str(expected_value):
++                raise UsageError(
++                    f"Error: --{self.name} is required when"
++                    f" --{other_name} is {expected_value!r}.",
++                    ctx=ctx,
++                )
++        return value, args
++
+ 
+ class Argument(Parameter):
+     """Arguments are positional parameters to a command.  They generally

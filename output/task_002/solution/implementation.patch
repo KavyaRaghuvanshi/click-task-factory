@@ -1,0 +1,78 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index 2610d0e..da6ae7a 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -25,6 +25,7 @@ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
++from .decorators import help_json_option as help_json_option
+ from .decorators import version_option as version_option
+ from .exceptions import Abort as Abort
+ from .exceptions import BadArgumentUsage as BadArgumentUsage
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index bcf8906..332da5a 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -560,3 +560,61 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     """
+     kwargs.setdefault("cls", HelpOption)
+     return option(*param_decls, **kwargs)
++
++
++class _HelpJsonOption(Option):
++    """Hidden option that prints help as JSON and exits."""
++
++    def __init__(self, *args: t.Any, **kwargs: t.Any) -> None:
++        super().__init__(*args, **kwargs)
++        self.is_eager = True
++        self.expose_value = False
++
++    def handle_parse_result(
++        self, ctx: Context, opts: t.Dict[str, t.Any], args: t.List[str]
++    ) -> t.Tuple[t.Any, t.List[str]]:
++        import json as _json
++
++        if opts.get(self.name):
++            cmd = ctx.command
++            info: t.Dict[str, t.Any] = {
++                "name": cmd.name or "",
++                "help": cmd.help or "",
++                "params": [],
++                "subcommands": [],
++            }
++            for param in cmd.params:
++                if isinstance(param, Option) and param.name in (
++                    "help", self.name
++                ):
++                    continue
++                p_info: t.Dict[str, t.Any] = {
++                    "name": param.name or "",
++                    "type": "STRING" if getattr(param.type, "name", "") == "text" else (param.type.name.upper() if hasattr(param.type, "name") else "STRING"),
++                    "required": getattr(param, "required", False),
++                    "default": param.default,
++                    "help": getattr(param, "help", None) or "",
++                }
++                info["params"].append(p_info)
++
++            if hasattr(cmd, "list_commands"):
++                info["subcommands"] = sorted(cmd.list_commands(ctx))
++
++            echo(_json.dumps(info, indent=2, default=str))
++            ctx.exit()
++
++        return super().handle_parse_result(ctx, opts, args)
++
++
++def help_json_option(*args: t.Any, **kwargs: t.Any) -> "t.Callable[[FC], FC]":
++    """Add a ``--help-json`` option that prints command info as JSON.
++
++    This is similar to ``--help`` but outputs structured JSON for
++    programmatic consumption.
++    """
++    kwargs.setdefault("is_flag", True)
++    kwargs.setdefault("help", "Show help as JSON and exit.")
++    kwargs.setdefault("cls", _HelpJsonOption)
++    if not args:
++        args = ("--help-json",)
++    return option(*args, **kwargs)

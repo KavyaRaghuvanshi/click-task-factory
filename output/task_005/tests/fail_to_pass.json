@@ -1,0 +1,7 @@
+[
+  "tests/test_command_aliases.py::test_command_alias_invocation",
+  "tests/test_command_aliases.py::test_command_alias_unknown",
+  "tests/test_command_aliases.py::test_command_alias_help_display",
+  "tests/test_command_aliases.py::test_command_alias_list_commands_no_duplicates",
+  "tests/test_command_aliases.py::test_group_alias_nested"
+]

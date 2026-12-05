@@ -1,0 +1,95 @@
+........................................................................ [ 12%]
+...................................x.................................... [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+.....................sssssssssssssssssssss.............................. [ 90%]
+..................................................                       [100%]
+532 passed, 21 skipped, 1 xfailed in 0.73s
+
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_command_alias_invocation _________________________
+tests/test_command_aliases.py:12: in test_command_alias_invocation
+    @cli.command(aliases=["co", "chk"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1894: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:234: in decorator
+    cmd = cls(
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+=========================== short test summary info ============================
+FAILED tests/test_command_aliases.py::test_command_alias_invocation - TypeErr...
+1 failed in 0.05s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_command_alias_unknown __________________________
+tests/test_command_aliases.py:39: in test_command_alias_unknown
+    @cli.command(aliases=["ls"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1894: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:234: in decorator
+    cmd = cls(
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+=========================== short test summary info ============================
+FAILED tests/test_command_aliases.py::test_command_alias_unknown - TypeError:...
+1 failed in 0.04s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_command_alias_help_display ________________________
+tests/test_command_aliases.py:54: in test_command_alias_help_display
+    @cli.command(aliases=["co", "chk"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1894: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:234: in decorator
+    cmd = cls(
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+=========================== short test summary info ============================
+FAILED tests/test_command_aliases.py::test_command_alias_help_display - TypeE...
+1 failed in 0.04s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_command_alias_list_commands_no_duplicates ________________
+tests/test_command_aliases.py:73: in test_command_alias_list_commands_no_duplicates
+    @cli.command(aliases=["a1", "a2"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1894: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:234: in decorator
+    cmd = cls(
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+=========================== short test summary info ============================
+FAILED tests/test_command_aliases.py::test_command_alias_list_commands_no_duplicates
+1 failed in 0.04s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_group_alias_nested ____________________________
+tests/test_command_aliases.py:88: in test_group_alias_nested
+    @cli.group(aliases=["d"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1946: in decorator
+    cmd: Group = group(*args, **kwargs)(f)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:234: in decorator
+    cmd = cls(
+src/click/core.py:1834: in __init__
+    super().__init__(name, **attrs)
+src/click/core.py:1520: in __init__
+    super().__init__(name, **attrs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+=========================== short test summary info ============================
+FAILED tests/test_command_aliases.py::test_group_alias_nested - TypeError: Co...
+1 failed in 0.05s
+

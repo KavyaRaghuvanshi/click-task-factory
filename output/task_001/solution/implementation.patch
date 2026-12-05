@@ -1,0 +1,42 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index 2610d0e..f4af52b 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -25,6 +25,7 @@ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
++from .decorators import count_option as count_option
+ from .decorators import version_option as version_option
+ from .exceptions import Abort as Abort
+ from .exceptions import BadArgumentUsage as BadArgumentUsage
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index bcf8906..f12ccfd 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -560,3 +560,25 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     """
+     kwargs.setdefault("cls", HelpOption)
+     return option(*param_decls, **kwargs)
++
++
++def count_option(
++    param_name: str = "verbose",
++    short: str = "-v",
++    *,
++    long: "t.Optional[str]" = None,
++    help: str = "Increase verbosity.",
++    **kwargs: t.Any,
++) -> "t.Callable[[FC], FC]":
++    """Add a counting option (like ``-v``/``--verbose``) to a command.
++
++    This is a convenience wrapper around :func:`option` with ``count=True``.
++
++    :param param_name: The name of the parameter (default ``"verbose"``).
++    :param short: The short flag (default ``"-v"``).
++    :param long: The long flag. Defaults to ``"--{param_name}"``.
++    :param help: The help string.
++    """
++    if long is None:
++        long = f"--{param_name}"
++    return option(long, short, param_name, count=True, default=0, help=help, **kwargs)

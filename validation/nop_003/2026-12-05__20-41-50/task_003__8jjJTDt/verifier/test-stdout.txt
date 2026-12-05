@@ -1,0 +1,110 @@
+........................................................................ [ 12%]
+...................................x.................................... [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+.....................sssssssssssssssssssss.............................. [ 90%]
+..................................................                       [100%]
+532 passed, 21 skipped, 1 xfailed in 0.71s
+
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_duration_seconds _____________________________
+tests/test_duration_type.py:9: in test_duration_seconds
+    @click.option("--timeout", type=click.Duration)
+                                    ^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'Duration'
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_duration_seconds - AttributeError: m...
+1 failed in 0.02s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_duration_minutes _____________________________
+tests/test_duration_type.py:22: in test_duration_minutes
+    @click.option("--wait", type=click.DURATION)
+                                 ^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'DURATION'
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_duration_minutes - AttributeError: m...
+1 failed in 0.02s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_duration_hours ______________________________
+tests/test_duration_type.py:35: in test_duration_hours
+    @click.option("--ttl", type=click.Duration)
+                                ^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'Duration'
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_duration_hours - AttributeError: mod...
+1 failed in 0.01s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________________ test_duration_days ______________________________
+tests/test_duration_type.py:48: in test_duration_days
+    @click.option("--expire", type=click.Duration)
+                                   ^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'Duration'
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_duration_days - AttributeError: modu...
+1 failed in 0.01s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_duration_combined ____________________________
+tests/test_duration_type.py:61: in test_duration_combined
+    @click.option("--duration", type=click.Duration)
+                                     ^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'Duration'
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_duration_combined - AttributeError: ...
+1 failed in 0.01s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_duration_full_combined __________________________
+tests/test_duration_type.py:74: in test_duration_full_combined
+    @click.option("--d", "dur", type=click.Duration)
+                                     ^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'Duration'
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_duration_full_combined - AttributeEr...
+1 failed in 0.01s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_duration_plain_integer __________________________
+tests/test_duration_type.py:87: in test_duration_plain_integer
+    @click.option("--timeout", type=click.Duration)
+                                    ^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'Duration'
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_duration_plain_integer - AttributeEr...
+1 failed in 0.01s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_duration_invalid _____________________________
+tests/test_duration_type.py:100: in test_duration_invalid
+    @click.option("--timeout", type=click.Duration)
+                                    ^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'Duration'
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_duration_invalid - AttributeError: m...
+1 failed in 0.02s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_duration_as_argument ___________________________
+tests/test_duration_type.py:113: in test_duration_as_argument
+    @click.argument("interval", type=click.Duration)
+                                     ^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'Duration'
+=========================== short test summary info ============================
+FAILED tests/test_duration_type.py::test_duration_as_argument - AttributeErro...
+1 failed in 0.01s
+

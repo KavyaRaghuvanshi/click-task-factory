@@ -1,0 +1,516 @@
+{
+  "elapsed_sec": 83.62,
+  "all_passed": true,
+  "tasks": {
+    "task_001": {
+      "nop": {
+        "mode": "nop",
+        "regression_passed": true,
+        "feature_passed": 0,
+        "feature_total": 5,
+        "reward": 0.0,
+        "feature_details": [
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_default",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_custom_name",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_custom_help",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_with_other_options",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_zero_default",
+            "passed": false
+          }
+        ]
+      },
+      "oracle": {
+        "mode": "oracle",
+        "regression_passed": true,
+        "feature_passed": 5,
+        "feature_total": 5,
+        "reward": 1.0,
+        "feature_details": [
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_default",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_custom_name",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_custom_help",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_with_other_options",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_zero_default",
+            "passed": true
+          }
+        ]
+      },
+      "mutation": {
+        "mode": "mutation",
+        "regression_passed": true,
+        "feature_passed": 2,
+        "feature_total": 5,
+        "reward": 0.4,
+        "feature_details": [
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_default",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_custom_name",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_custom_help",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_with_other_options",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_count_option.py::test_count_option_zero_default",
+            "passed": true
+          }
+        ]
+      },
+      "passed_all_checks": true
+    },
+    "task_002": {
+      "nop": {
+        "mode": "nop",
+        "regression_passed": true,
+        "feature_passed": 0,
+        "feature_total": 5,
+        "reward": 0.0,
+        "feature_details": [
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_basic",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_does_not_interfere_with_help",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_with_group",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_required_param",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_valid_json",
+            "passed": false
+          }
+        ]
+      },
+      "oracle": {
+        "mode": "oracle",
+        "regression_passed": true,
+        "feature_passed": 5,
+        "feature_total": 5,
+        "reward": 1.0,
+        "feature_details": [
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_basic",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_does_not_interfere_with_help",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_with_group",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_required_param",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_valid_json",
+            "passed": true
+          }
+        ]
+      },
+      "mutation": {
+        "mode": "mutation",
+        "regression_passed": true,
+        "feature_passed": 1,
+        "feature_total": 5,
+        "reward": 0.2,
+        "feature_details": [
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_basic",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_does_not_interfere_with_help",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_with_group",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_required_param",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_help_json.py::test_help_json_valid_json",
+            "passed": false
+          }
+        ]
+      },
+      "passed_all_checks": true
+    },
+    "task_003": {
+      "nop": {
+        "mode": "nop",
+        "regression_passed": true,
+        "feature_passed": 0,
+        "feature_total": 9,
+        "reward": 0.0,
+        "feature_details": [
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_seconds",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_minutes",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_hours",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_days",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_combined",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_full_combined",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_plain_integer",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_invalid",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_as_argument",
+            "passed": false
+          }
+        ]
+      },
+      "oracle": {
+        "mode": "oracle",
+        "regression_passed": true,
+        "feature_passed": 9,
+        "feature_total": 9,
+        "reward": 1.0,
+        "feature_details": [
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_seconds",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_minutes",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_hours",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_days",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_combined",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_full_combined",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_plain_integer",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_invalid",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_as_argument",
+            "passed": true
+          }
+        ]
+      },
+      "mutation": {
+        "mode": "mutation",
+        "regression_passed": true,
+        "feature_passed": 3,
+        "feature_total": 9,
+        "reward": 0.3333,
+        "feature_details": [
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_seconds",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_minutes",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_hours",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_days",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_combined",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_full_combined",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_plain_integer",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_invalid",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_duration_type.py::test_duration_as_argument",
+            "passed": false
+          }
+        ]
+      },
+      "passed_all_checks": true
+    },
+    "task_004": {
+      "nop": {
+        "mode": "nop",
+        "regression_passed": true,
+        "feature_passed": 0,
+        "feature_total": 6,
+        "reward": 0.0,
+        "feature_details": [
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_satisfied",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_not_triggered",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_violated",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_default_not_triggered",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_triggered_by_explicit_value",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_with_provided_value",
+            "passed": false
+          }
+        ]
+      },
+      "oracle": {
+        "mode": "oracle",
+        "regression_passed": true,
+        "feature_passed": 6,
+        "feature_total": 6,
+        "reward": 1.0,
+        "feature_details": [
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_satisfied",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_not_triggered",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_violated",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_default_not_triggered",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_triggered_by_explicit_value",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_with_provided_value",
+            "passed": true
+          }
+        ]
+      },
+      "mutation": {
+        "mode": "mutation",
+        "regression_passed": true,
+        "feature_passed": 4,
+        "feature_total": 6,
+        "reward": 0.6667,
+        "feature_details": [
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_satisfied",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_not_triggered",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_violated",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_default_not_triggered",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_triggered_by_explicit_value",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_required_if.py::test_required_if_with_provided_value",
+            "passed": true
+          }
+        ]
+      },
+      "passed_all_checks": true
+    },
+    "task_005": {
+      "nop": {
+        "mode": "nop",
+        "regression_passed": true,
+        "feature_passed": 0,
+        "feature_total": 5,
+        "reward": 0.0,
+        "feature_details": [
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_invocation",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_unknown",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_help_display",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_list_commands_no_duplicates",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_group_alias_nested",
+            "passed": false
+          }
+        ]
+      },
+      "oracle": {
+        "mode": "oracle",
+        "regression_passed": true,
+        "feature_passed": 5,
+        "feature_total": 5,
+        "reward": 1.0,
+        "feature_details": [
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_invocation",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_unknown",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_help_display",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_list_commands_no_duplicates",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_group_alias_nested",
+            "passed": true
+          }
+        ]
+      },
+      "mutation": {
+        "mode": "mutation",
+        "regression_passed": true,
+        "feature_passed": 3,
+        "feature_total": 5,
+        "reward": 0.6,
+        "feature_details": [
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_invocation",
+            "passed": false
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_unknown",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_help_display",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_command_alias_list_commands_no_duplicates",
+            "passed": true
+          },
+          {
+            "test_id": "tests/test_command_aliases.py::test_group_alias_nested",
+            "passed": false
+          }
+        ]
+      },
+      "passed_all_checks": true
+    }
+  }
+}

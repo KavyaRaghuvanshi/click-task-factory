@@ -1,0 +1,66 @@
+........................................................................ [ 12%]
+...................................x.................................... [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+.....................sssssssssssssssssssss.............................. [ 90%]
+..................................................                       [100%]
+532 passed, 21 skipped, 1 xfailed in 0.77s
+
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_count_option_default ___________________________
+tests/test_count_option.py:9: in test_count_option_default
+    @click.count_option()
+     ^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'count_option'
+=========================== short test summary info ============================
+FAILED tests/test_count_option.py::test_count_option_default - AttributeError...
+1 failed in 0.02s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_count_option_custom_name _________________________
+tests/test_count_option.py:35: in test_count_option_custom_name
+    @click.count_option("debug", "-d")
+     ^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'count_option'
+=========================== short test summary info ============================
+FAILED tests/test_count_option.py::test_count_option_custom_name - AttributeE...
+1 failed in 0.01s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_count_option_custom_help _________________________
+tests/test_count_option.py:57: in test_count_option_custom_help
+    @click.count_option("verbose", "-v", help="Set verbosity level.")
+     ^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'count_option'
+=========================== short test summary info ============================
+FAILED tests/test_count_option.py::test_count_option_custom_help - AttributeE...
+1 failed in 0.01s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_count_option_with_other_options _____________________
+tests/test_count_option.py:70: in test_count_option_with_other_options
+    @click.count_option()
+     ^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'count_option'
+=========================== short test summary info ============================
+FAILED tests/test_count_option.py::test_count_option_with_other_options - Att...
+1 failed in 0.01s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_count_option_zero_default ________________________
+tests/test_count_option.py:85: in test_count_option_zero_default
+    @click.count_option("level", "-l")
+     ^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'click' has no attribute 'count_option'
+=========================== short test summary info ============================
+FAILED tests/test_count_option.py::test_count_option_zero_default - Attribute...
+1 failed in 0.02s
+

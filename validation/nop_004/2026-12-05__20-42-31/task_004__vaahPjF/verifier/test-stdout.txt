@@ -1,0 +1,107 @@
+........................................................................ [ 12%]
+...................................x.................................... [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+.....................sssssssssssssssssssss.............................. [ 90%]
+..................................................                       [100%]
+532 passed, 21 skipped, 1 xfailed in 0.73s
+
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_required_if_satisfied __________________________
+tests/test_required_if.py:10: in test_required_if_satisfied
+    @click.option("--format", required_if=("output", "file"))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:2539: in __init__
+    super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'required_if'
+=========================== short test summary info ============================
+FAILED tests/test_required_if.py::test_required_if_satisfied - TypeError: Par...
+1 failed in 0.05s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_required_if_not_triggered ________________________
+tests/test_required_if.py:25: in test_required_if_not_triggered
+    @click.option("--format", required_if=("output", "file"))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:2539: in __init__
+    super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'required_if'
+=========================== short test summary info ============================
+FAILED tests/test_required_if.py::test_required_if_not_triggered - TypeError:...
+1 failed in 0.04s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_required_if_violated ___________________________
+tests/test_required_if.py:39: in test_required_if_violated
+    @click.option("--format", required_if=("output", "file"))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:2539: in __init__
+    super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'required_if'
+=========================== short test summary info ============================
+FAILED tests/test_required_if.py::test_required_if_violated - TypeError: Para...
+1 failed in 0.04s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_required_if_default_not_triggered ____________________
+tests/test_required_if.py:53: in test_required_if_default_not_triggered
+    @click.option("--config", required_if=("mode", "custom"))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:2539: in __init__
+    super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'required_if'
+=========================== short test summary info ============================
+FAILED tests/test_required_if.py::test_required_if_default_not_triggered - Ty...
+1 failed in 0.04s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_required_if_triggered_by_explicit_value _________________
+tests/test_required_if.py:67: in test_required_if_triggered_by_explicit_value
+    @click.option("--config", required_if=("mode", "custom"))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:2539: in __init__
+    super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'required_if'
+=========================== short test summary info ============================
+FAILED tests/test_required_if.py::test_required_if_triggered_by_explicit_value
+1 failed in 0.04s
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_required_if_with_provided_value _____________________
+tests/test_required_if.py:80: in test_required_if_with_provided_value
+    @click.option("--config", required_if=("mode", "custom"))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:2539: in __init__
+    super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'required_if'
+=========================== short test summary info ============================
+FAILED tests/test_required_if.py::test_required_if_with_provided_value - Type...
+1 failed in 0.04s
+

@@ -1,0 +1,7 @@
+[
+  "tests/test_help_json.py::test_help_json_basic",
+  "tests/test_help_json.py::test_help_json_does_not_interfere_with_help",
+  "tests/test_help_json.py::test_help_json_with_group",
+  "tests/test_help_json.py::test_help_json_required_param",
+  "tests/test_help_json.py::test_help_json_valid_json"
+]

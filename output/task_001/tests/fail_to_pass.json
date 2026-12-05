@@ -1,0 +1,7 @@
+[
+  "tests/test_count_option.py::test_count_option_default",
+  "tests/test_count_option.py::test_count_option_custom_name",
+  "tests/test_count_option.py::test_count_option_custom_help",
+  "tests/test_count_option.py::test_count_option_with_other_options",
+  "tests/test_count_option.py::test_count_option_zero_default"
+]

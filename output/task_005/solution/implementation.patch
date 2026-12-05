@@ -1,0 +1,64 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e630501..e420f3a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1217,6 +1217,7 @@ class Command(BaseCommand):
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool = False,
++        aliases: t.Optional[t.Sequence[str]] = None,
+     ) -> None:
+         super().__init__(name, context_settings)
+         #: the callback to execute when the command fires.  This might be
+@@ -1235,6 +1236,7 @@ class Command(BaseCommand):
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self.aliases: t.List[str] = list(aliases) if aliases else []
+ 
+     def to_info_dict(self, ctx: Context) -> t.Dict[str, t.Any]:
+         info_dict = super().to_info_dict(ctx)
+@@ -1639,7 +1641,9 @@ class MultiCommand(Command):
+             rows = []
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++                aliases = getattr(cmd, 'aliases', ())
++                label = f"{subcommand} ({', '.join(aliases)})" if aliases else subcommand
++                rows.append((label, help))
+ 
+             if rows:
+                 with formatter.section(_("Commands")):
+@@ -1840,6 +1844,10 @@ class Group(MultiCommand):
+ 
+         #: The registered subcommands by their exported names.
+         self.commands: t.MutableMapping[str, Command] = commands
++        self._aliases: t.Dict[str, str] = {}
++        for cmd_name, cmd in self.commands.items():
++            for alias in getattr(cmd, 'aliases', ()):
++                self._aliases[alias] = cmd_name
+ 
+     def add_command(self, cmd: Command, name: t.Optional[str] = None) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+@@ -1850,6 +1858,8 @@ class Group(MultiCommand):
+             raise TypeError("Command has no name.")
+         _check_multicommand(self, name, cmd, register=True)
+         self.commands[name] = cmd
++        for alias in getattr(cmd, 'aliases', ()):
++            self._aliases[alias] = name
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1953,7 +1963,11 @@ class Group(MultiCommand):
+         return decorator
+ 
+     def get_command(self, ctx: Context, cmd_name: str) -> t.Optional[Command]:
+-        return self.commands.get(cmd_name)
++        if cmd_name in self.commands:
++            return self.commands[cmd_name]
++        if cmd_name in self._aliases:
++            return self.commands.get(self._aliases[cmd_name])
++        return None
+ 
+     def list_commands(self, ctx: Context) -> t.List[str]:
+         return sorted(self.commands)

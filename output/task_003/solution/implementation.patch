@@ -1,0 +1,93 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index 2610d0e..003be52 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -64,6 +64,8 @@ from .types import Path as Path
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
++from .types import Duration as Duration
++from .types import DURATION as DURATION
+ from .types import UUID as UUID
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+diff --git a/src/click/types.py b/src/click/types.py
+index a70fd58..da58305 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1091,3 +1091,75 @@ BOOL = BoolParamType()
+ 
+ #: A UUID parameter.
+ UUID = UUIDParameterType()
++
++
++class DurationParamType(ParamType):
++    """A parameter type that parses human-readable duration strings into
++    total seconds.
++
++    Supported formats: ``30s``, ``5m``, ``2h``, ``1d``, ``1h30m``,
++    ``1d12h30m15s``, or plain integers (treated as seconds).
++
++    .. versionadded:: 8.2
++    """
++
++    name = "DURATION"
++
++    _units = {"d": 86400, "h": 3600, "m": 60, "s": 1}
++
++    def convert(
++        self,
++        value: t.Any,
++        param: t.Optional["Parameter"],
++        ctx: t.Optional["Context"],
++    ) -> t.Any:
++        if isinstance(value, int):
++            return value
++
++        if not isinstance(value, str):
++            self.fail(
++                f"{value!r} is not a valid duration string.",
++                param,
++                ctx,
++            )
++
++        value = value.strip()
++
++        # Plain integer â†’ seconds
++        try:
++            return int(value)
++        except ValueError:
++            pass
++
++        import re
++
++        pattern = r"(?:(\d+)([dhms]))"
++        matches = re.findall(pattern, value)
++        if not matches:
++            self.fail(
++                f"Invalid duration format: {value!r}. "
++                f"Use combinations of NUMd, NUMh, NUMm, NUMs "
++                f"(e.g. '1h30m', '2d12h').",
++                param,
++                ctx,
++            )
++
++        # Verify the full string is consumed
++        reconstructed = "".join(f"{n}{u}" for n, u in matches)
++        if reconstructed != value:
++            self.fail(
++                f"Invalid duration format: {value!r}. "
++                f"Use combinations of NUMd, NUMh, NUMm, NUMs.",
++                param,
++                ctx,
++            )
++
++        total = 0
++        for num_str, unit in matches:
++            total += int(num_str) * self._units[unit]
++
++        return total
++
++
++Duration = DurationParamType()
++DURATION = Duration

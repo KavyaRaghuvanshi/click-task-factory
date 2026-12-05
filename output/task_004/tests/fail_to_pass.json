@@ -1,0 +1,8 @@
+[
+  "tests/test_required_if.py::test_required_if_satisfied",
+  "tests/test_required_if.py::test_required_if_not_triggered",
+  "tests/test_required_if.py::test_required_if_violated",
+  "tests/test_required_if.py::test_required_if_default_not_triggered",
+  "tests/test_required_if.py::test_required_if_triggered_by_explicit_value",
+  "tests/test_required_if.py::test_required_if_with_provided_value"
+]

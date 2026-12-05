@@ -1,0 +1,125 @@
+{
+    "schema_version": 1,
+    "id": "0e168c40-951c-4b69-bb63-5ddfe854fec6",
+    "task_name": "task_002",
+    "trial_name": "task_002__tVvk4Te",
+    "trial_uri": "file:///D:/Projects/Innodata/click-task-factory/validation/nop_002/2026-12-05__20-41-01/task_002__tVvk4Te",
+    "task_id": {
+        "path": "output\\task_002"
+    },
+    "source": null,
+    "task_checksum": "b3b87f38e681d7cfa6bf37602637d974157da52697e65e756d08f2cfe6740a5d",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "output\\task_002",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task_002__tVvk4Te",
+        "trials_dir": "validation\\nop_002\\2026-12-05__20-41-01",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "ef7758ef-4d8e-4da9-94b3-13116a282b18",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-05T15:11:02.017988Z",
+    "finished_at": "2026-12-05T15:11:14.867967Z",
+    "environment_setup": {
+        "started_at": "2026-12-05T15:11:02.104553Z",
+        "finished_at": "2026-12-05T15:11:07.640718Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-05T15:11:07.640807Z",
+        "finished_at": "2026-12-05T15:11:07.640901Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-05T15:11:07.641017Z",
+        "finished_at": "2026-12-05T15:11:07.645528Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-05T15:11:08.466482Z",
+        "finished_at": "2026-12-05T15:11:11.277505Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

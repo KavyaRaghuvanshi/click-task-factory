@@ -1,0 +1,125 @@
+{
+    "schema_version": 1,
+    "id": "137298b3-96d0-4ca1-b33c-11aba3dfc90f",
+    "task_name": "task_001",
+    "trial_name": "task_001__digmg5e",
+    "trial_uri": "file:///D:/Projects/Innodata/click-task-factory/validation/nop_001/2026-12-05__20-54-12/task_001__digmg5e",
+    "task_id": {
+        "path": "output\\task_001"
+    },
+    "source": null,
+    "task_checksum": "f9a3e427dd80a0a8468c35ed504eda22855a35927ce87bf4823e554d7446458e",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "output\\task_001",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task_001__digmg5e",
+        "trials_dir": "validation\\nop_001\\2026-12-05__20-54-12",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "b7fb85b6-f9ad-4f4f-a7a9-d59fb87990a4",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-05T15:24:13.118565Z",
+    "finished_at": "2026-12-05T15:24:32.552268Z",
+    "environment_setup": {
+        "started_at": "2026-12-05T15:24:13.205749Z",
+        "finished_at": "2026-12-05T15:24:25.023654Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-05T15:24:25.023730Z",
+        "finished_at": "2026-12-05T15:24:25.023823Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-05T15:24:25.023931Z",
+        "finished_at": "2026-12-05T15:24:25.027283Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-05T15:24:25.866608Z",
+        "finished_at": "2026-12-05T15:24:28.938313Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
